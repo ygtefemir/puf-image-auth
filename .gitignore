@@ -1,0 +1,76 @@
+# ===== Quartus Prime =====
+db/
+incremental_db/
+output_files/
+qdb/
+tmp-clearbox/
+greybox_tmp/
+*.qws
+*.qarlog
+*.rpt
+*.summary
+*.smsg
+*.done
+*.jdi
+*.pin
+*.pof
+*.sld
+*.qxp
+*.bak
+c5_pin_model_dump.txt
+PLLJ_PLLSPE_INFO.txt
+*_assignment_defaults.qdf
+qar_info.json
+
+# Çalışan .sof dosyalarını releases/ klasöründe sakla
+*.sof
+!releases/**/*.sof
+
+# ===== Platform Designer =====
+# soc.qsys ile ip/ kaynak; "Generate HDL" çıktısı üretilir
+soc/
+.qsys_edit/
+*.qip.bak
+# soc.sopcinfo bilerek repoda: BSP onu kullanıyor, Platform Designer açmadan fw derlenebilsin
+
+# ===== Nios V yazılımı =====
+build/
+*.elf
+*.hex
+*.objdump
+*.map
+gdbopx*.ini
+# BSP: yalnızca settings.bsp kaynak, gerisi niosv-bsp -g ile üretilir
+**/bsp/*
+!**/bsp/settings.bsp
+
+# ===== Simülasyon (Questa) =====
+simulation/
+work/
+transcript
+*.wlf
+*.vstf
+modelsim.ini
+
+# ===== Host (PC / Pi) =====
+__pycache__/
+*.pyc
+.venv/
+venv/
+target/
+*.exe
+
+# ===== Secret =====
+*.key
+*.pem
+puf_dump*
+helper_data*
+secrets/
+
+# ===== Editör / işletim sistemi =====
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
