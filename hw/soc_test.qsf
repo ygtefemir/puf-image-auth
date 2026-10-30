@@ -160,3 +160,4 @@ set_instance_assignment -name PARTITION_HIERARCHY root_partition -to | -section_
 set_global_assignment -name VERILOG_FILE rtl/counter.v
 set_global_assignment -name VERILOG_FILE rtl/decoder.v
 set_global_assignment -name VERILOG_FILE rtl/mux.v
+set_global_assignment -name VERILOG_FILE rtl/ro_counter.v
