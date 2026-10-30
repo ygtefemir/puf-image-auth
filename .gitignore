@@ -52,6 +52,7 @@ transcript
 wlft*
 *.vstf
 modelsim.ini
+*.lnk
 
 # ===== Host (PC / Pi) =====
 __pycache__/
