@@ -21,6 +21,7 @@ c5_pin_model_dump.txt
 PLLJ_PLLSPE_INFO.txt
 *_assignment_defaults.qdf
 qar_info.json
+*.jditmp
 
 # Çalışan .sof dosyalarını releases/ klasöründe sakla
 *.sof

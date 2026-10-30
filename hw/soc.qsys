@@ -29,7 +29,7 @@
    {
       datum baseAddress
       {
-         value = "131072";
+         value = "65536";
          type = "String";
       }
    }
@@ -37,7 +37,7 @@
    {
       datum baseAddress
       {
-         value = "196608";
+         value = "131072";
          type = "String";
       }
    }
@@ -53,7 +53,7 @@
    {
       datum baseAddress
       {
-         value = "196672";
+         value = "131168";
          type = "String";
       }
    }
@@ -73,6 +73,38 @@
          type = "String";
       }
    }
+   element pio_count
+   {
+      datum _sortIndex
+      {
+         value = "5";
+         type = "int";
+      }
+   }
+   element pio_count.s1
+   {
+      datum baseAddress
+      {
+         value = "131136";
+         type = "String";
+      }
+   }
+   element pio_ctrl
+   {
+      datum _sortIndex
+      {
+         value = "4";
+         type = "int";
+      }
+   }
+   element pio_ctrl.s1
+   {
+      datum baseAddress
+      {
+         value = "131152";
+         type = "String";
+      }
+   }
 }
 ]]></parameter>
  <parameter name="clockCrossingAdapter" value="HANDSHAKE" />
@@ -87,7 +119,7 @@
  <parameter name="hideFromIPCatalog" value="false" />
  <parameter name="lockedInterfaceDefinition" value="" />
  <parameter name="maxAdditionalLatency" value="1" />
- <parameter name="projectName" value="soc_test.qpf" />
+ <parameter name="projectName" value="d2_top.qpf" />
  <parameter name="sopcBorderPoints" value="false" />
  <parameter name="systemHash" value="0" />
  <parameter name="testBenchDutName" value="" />
@@ -95,6 +127,16 @@
  <parameter name="useTestBenchNamingPattern" value="false" />
  <instanceScript></instanceScript>
  <interface name="clk" internal="clk_0.clk_in" type="clock" dir="end" />
+ <interface
+   name="pio_count_external_connection"
+   internal="pio_count.external_connection"
+   type="conduit"
+   dir="end" />
+ <interface
+   name="pio_ctrl_external_connection"
+   internal="pio_ctrl.external_connection"
+   type="conduit"
+   dir="end" />
  <interface name="reset" internal="clk_0.clk_in_reset" type="reset" dir="end" />
  <module name="clk_0" kind="clock_source" version="25.1" enabled="1">
   <parameter name="clockFrequency" value="50000000" />
@@ -122,7 +164,7 @@
   <parameter name="basicShadowRegisterFiles" value="0" />
   <parameter name="clockFrequency" value="50000000" />
   <parameter name="dataCacheSize" value="4096" />
-  <parameter name="dataSlaveMapParam"><![CDATA[<address-map><slave name='onchip_memory2_0.s1' start='0x0' end='0x10000' type='altera_avalon_onchip_memory2.s1' /><slave name='intel_niosv_g_0.dm_agent' start='0x20000' end='0x30000' type='intel_niosv_g.dm_agent' /><slave name='intel_niosv_g_0.timer_sw_agent' start='0x30000' end='0x30040' type='intel_niosv_g.timer_sw_agent' /><slave name='jtag_uart_0.avalon_jtag_slave' start='0x30040' end='0x30048' type='altera_avalon_jtag_uart.avalon_jtag_slave' /></address-map>]]></parameter>
+  <parameter name="dataSlaveMapParam"><![CDATA[<address-map><slave name='onchip_memory2_0.s1' start='0x0' end='0x10000' type='altera_avalon_onchip_memory2.s1' /><slave name='intel_niosv_g_0.dm_agent' start='0x10000' end='0x20000' type='intel_niosv_g.dm_agent' /><slave name='intel_niosv_g_0.timer_sw_agent' start='0x20000' end='0x20040' type='intel_niosv_g.timer_sw_agent' /><slave name='pio_count.s1' start='0x20040' end='0x20050' type='altera_avalon_pio.s1' /><slave name='pio_ctrl.s1' start='0x20050' end='0x20060' type='altera_avalon_pio.s1' /><slave name='jtag_uart_0.avalon_jtag_slave' start='0x20060' end='0x20068' type='altera_avalon_jtag_uart.avalon_jtag_slave' /></address-map>]]></parameter>
   <parameter name="deviceFamily" value="Cyclone IV E" />
   <parameter name="disableFsqrtFdiv" value="false" />
   <parameter name="dtcm1Base" value="0" />
@@ -149,7 +191,7 @@
   <parameter name="funct7_u" value="" />
   <parameter name="hartId" value="0" />
   <parameter name="instCacheSize" value="4096" />
-  <parameter name="instSlaveMapParam"><![CDATA[<address-map><slave name='onchip_memory2_0.s1' start='0x0' end='0x10000' type='altera_avalon_onchip_memory2.s1' /><slave name='intel_niosv_g_0.dm_agent' start='0x20000' end='0x30000' type='intel_niosv_g.dm_agent' /></address-map>]]></parameter>
+  <parameter name="instSlaveMapParam"><![CDATA[<address-map><slave name='onchip_memory2_0.s1' start='0x0' end='0x10000' type='altera_avalon_onchip_memory2.s1' /><slave name='intel_niosv_g_0.dm_agent' start='0x10000' end='0x20000' type='intel_niosv_g.dm_agent' /></address-map>]]></parameter>
   <parameter name="itcm1Base" value="0" />
   <parameter name="itcm1InitFile" value="" />
   <parameter name="itcm1Size" value="0" />
@@ -222,13 +264,41 @@
   <parameter name="useShallowMemBlocks" value="false" />
   <parameter name="writable" value="true" />
  </module>
+ <module name="pio_count" kind="altera_avalon_pio" version="25.1" enabled="1">
+  <parameter name="bitClearingEdgeCapReg" value="false" />
+  <parameter name="bitModifyingOutReg" value="false" />
+  <parameter name="captureEdge" value="false" />
+  <parameter name="clockRate" value="50000000" />
+  <parameter name="direction" value="Input" />
+  <parameter name="edgeType" value="RISING" />
+  <parameter name="generateIRQ" value="false" />
+  <parameter name="irqType" value="LEVEL" />
+  <parameter name="resetValue" value="0" />
+  <parameter name="simDoTestBenchWiring" value="false" />
+  <parameter name="simDrivenValue" value="0" />
+  <parameter name="width" value="16" />
+ </module>
+ <module name="pio_ctrl" kind="altera_avalon_pio" version="25.1" enabled="1">
+  <parameter name="bitClearingEdgeCapReg" value="false" />
+  <parameter name="bitModifyingOutReg" value="false" />
+  <parameter name="captureEdge" value="false" />
+  <parameter name="clockRate" value="50000000" />
+  <parameter name="direction" value="Output" />
+  <parameter name="edgeType" value="RISING" />
+  <parameter name="generateIRQ" value="false" />
+  <parameter name="irqType" value="LEVEL" />
+  <parameter name="resetValue" value="0" />
+  <parameter name="simDoTestBenchWiring" value="false" />
+  <parameter name="simDrivenValue" value="0" />
+  <parameter name="width" value="2" />
+ </module>
  <connection
    kind="avalon"
    version="25.1"
    start="intel_niosv_g_0.data_manager"
    end="jtag_uart_0.avalon_jtag_slave">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x00030040" />
+  <parameter name="baseAddress" value="0x00020060" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -237,7 +307,7 @@
    start="intel_niosv_g_0.data_manager"
    end="intel_niosv_g_0.dm_agent">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x00020000" />
+  <parameter name="baseAddress" value="0x00010000" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -253,9 +323,27 @@
    kind="avalon"
    version="25.1"
    start="intel_niosv_g_0.data_manager"
+   end="pio_ctrl.s1">
+  <parameter name="arbitrationPriority" value="1" />
+  <parameter name="baseAddress" value="0x00020050" />
+  <parameter name="defaultConnection" value="false" />
+ </connection>
+ <connection
+   kind="avalon"
+   version="25.1"
+   start="intel_niosv_g_0.data_manager"
+   end="pio_count.s1">
+  <parameter name="arbitrationPriority" value="1" />
+  <parameter name="baseAddress" value="0x00020040" />
+  <parameter name="defaultConnection" value="false" />
+ </connection>
+ <connection
+   kind="avalon"
+   version="25.1"
+   start="intel_niosv_g_0.data_manager"
    end="intel_niosv_g_0.timer_sw_agent">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x00030000" />
+  <parameter name="baseAddress" value="0x00020000" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -264,7 +352,7 @@
    start="intel_niosv_g_0.instruction_manager"
    end="intel_niosv_g_0.dm_agent">
   <parameter name="arbitrationPriority" value="1" />
-  <parameter name="baseAddress" value="0x00020000" />
+  <parameter name="baseAddress" value="0x00010000" />
   <parameter name="defaultConnection" value="false" />
  </connection>
  <connection
@@ -282,6 +370,8 @@
    start="clk_0.clk"
    end="intel_niosv_g_0.clk" />
  <connection kind="clock" version="25.1" start="clk_0.clk" end="jtag_uart_0.clk" />
+ <connection kind="clock" version="25.1" start="clk_0.clk" end="pio_ctrl.clk" />
+ <connection kind="clock" version="25.1" start="clk_0.clk" end="pio_count.clk" />
  <connection
    kind="clock"
    version="25.1"
@@ -304,6 +394,16 @@
    version="25.1"
    start="clk_0.clk_reset"
    end="jtag_uart_0.reset" />
+ <connection
+   kind="reset"
+   version="25.1"
+   start="clk_0.clk_reset"
+   end="pio_count.reset" />
+ <connection
+   kind="reset"
+   version="25.1"
+   start="clk_0.clk_reset"
+   end="pio_ctrl.reset" />
  <connection
    kind="reset"
    version="25.1"
