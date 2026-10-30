@@ -2,12 +2,12 @@
 <sch:Settings xmlns:sch="http://www.altera.com/embeddedsw/bsp/schema">
         <BspType>hal2</BspType>
         <BspVersion>default</BspVersion>
-        <BspGeneratedTimeStamp>24-Oct-2026 21:13:16</BspGeneratedTimeStamp>
-        <BspGeneratedUnixTimeStamp>1792865596498</BspGeneratedUnixTimeStamp>
+        <BspGeneratedTimeStamp>30-Oct-2026 14:24:57</BspGeneratedTimeStamp>
+        <BspGeneratedUnixTimeStamp>1793359497308</BspGeneratedUnixTimeStamp>
         <BspGeneratedLocation>C:\Users\yigit\OneDrive\Belgeler\Projects\puf-image-auth\fw\bsp</BspGeneratedLocation>
-        <BspSettingsFile>C:\Users\yigit\OneDrive\Belgeler\Projects\puf-image-auth\fw\bsp\settings.bsp</BspSettingsFile>
+        <BspSettingsFile>C:\Users\yigit\OneDrive\Belgeler\Projects\puf-image-auth\.\fw\bsp\settings.bsp</BspSettingsFile>
         <SopcDesignFile>..\..\hw\soc.sopcinfo</SopcDesignFile>
-        <SystemFileHash>5850a0f27491946bddc09b1863b5e8ad5c9d9352626ac5ad3385fcfae684eac4</SystemFileHash>
+        <SystemFileHash>5a6c7283e8c864ca89777f88653bfcdb6ebba147b9d6e4ff01c212f43c81a53</SystemFileHash>
         <JdiFile>default</JdiFile>
         <Cpu>intel_niosv_g_0</Cpu>
         <SchemaVersion>1.9</SchemaVersion>
@@ -607,19 +607,31 @@
         </MemoryMap>
         <MemoryMap>
                 <slaveDescriptor>intel_niosv_g_0_dm_agent</slaveDescriptor>
-                <addressRange>0x00020000 - 0x0002FFFF</addressRange>
+                <addressRange>0x00010000 - 0x0001FFFF</addressRange>
                 <addressSpan>65536</addressSpan>
                 <attributes/>
         </MemoryMap>
         <MemoryMap>
                 <slaveDescriptor>intel_niosv_g_0_timer_sw_agent</slaveDescriptor>
-                <addressRange>0x00030000 - 0x0003003F</addressRange>
+                <addressRange>0x00020000 - 0x0002003F</addressRange>
                 <addressSpan>64</addressSpan>
                 <attributes/>
         </MemoryMap>
         <MemoryMap>
+                <slaveDescriptor>pio_count</slaveDescriptor>
+                <addressRange>0x00020040 - 0x0002004F</addressRange>
+                <addressSpan>16</addressSpan>
+                <attributes/>
+        </MemoryMap>
+        <MemoryMap>
+                <slaveDescriptor>pio_ctrl</slaveDescriptor>
+                <addressRange>0x00020050 - 0x0002005F</addressRange>
+                <addressSpan>16</addressSpan>
+                <attributes/>
+        </MemoryMap>
+        <MemoryMap>
                 <slaveDescriptor>jtag_uart_0</slaveDescriptor>
-                <addressRange>0x00030040 - 0x00030047</addressRange>
+                <addressRange>0x00020060 - 0x00020067</addressRange>
                 <addressSpan>8</addressSpan>
                 <attributes>printable</attributes>
         </MemoryMap>
