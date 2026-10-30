@@ -49,6 +49,7 @@ simulation/
 work/
 transcript
 *.wlf
+wlft*
 *.vstf
 modelsim.ini
 
