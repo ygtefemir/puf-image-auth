@@ -1,7 +1,17 @@
-#include "p256-m.h"
 #include <stdio.h>
 #include <inttypes.h>
+#include <unistd.h>
+#include "p256-m.h"
+#include "system.h"
+#include "altera_avalon_pio_regs.h"
 #include "sys/alt_alarm.h" //for hal ticks
+
+#define SLEEP_TIME 200 //micro seconds
+#define CYCLE_TIME 20
+#define COUNTER PIO_COUNT_BASE
+#define CONTROLLER PIO_CTRL_BASE
+#define register_write(x,y) IOWR_ALTERA_AVALON_PIO_DATA(x,y) 
+#define register_read(x) IORD_ALTERA_AVALON_PIO_DATA(x) 
 
 //TODO CHANGE RAND
 
@@ -57,5 +67,19 @@ int main(){
     printf("imza farki : %"PRIu32" (ms)\n",diff_sign);
     printf("anahtar farki : %"PRIu32" (ms)\n",diff_key);
     printf("onaylama suresi : %"PRIu32" (ms)\n",diff_verify);
+
+    //RO CONTROL (controller[0] = en , controller[1] = clr)
+    register_write(CONTROLLER, 2); //en 0 clr 1 counter 0 olması için
+    register_write(CONTROLLER,0);
+    for(int i=1; i<(CYCLE_TIME+1); i++){
+        register_write(CONTROLLER,1); //en 1 clr 0
+        usleep(SLEEP_TIME);
+        register_write(CONTROLLER,0); //sayma tamam
+        uint32_t counted = register_read(COUNTER);
+        printf("counter %d = %"PRIu32" \n",i,counted);
+        printf("frekans %d = %"PRIu32" khz \n",i, counted*1000/SLEEP_TIME);
+        register_write(CONTROLLER,2); // en 0 clr 1
+        register_write(CONTROLLER,0); //en 0 clr 0 sıfırlama sonrası ara bekleme (tutarlılık için)
+    }
 
 }
