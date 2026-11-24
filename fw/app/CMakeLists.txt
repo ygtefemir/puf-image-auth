@@ -14,7 +14,7 @@ add_executable(app.elf)
 
 target_sources(app.elf
     PRIVATE
-        main.c
+        ro_measure.c
 	../lib/p256-m/p256-m.c
 )
 
