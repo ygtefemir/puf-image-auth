@@ -23,23 +23,24 @@ module soc_test(
 	
 );
 
-	localparam D = 1;
-	localparam W = 16;
-
-	wire [W-1:0] count;
-	wire [1:0] controller;
+	wire [15:0] count;
+	wire        done;
+	wire [6:0]  controller;   // bit0 start, bit6..1 sel
 	
-	ro_counter #(.D(D), .W(W) ) u_ro_counter (
-		.en(controller[0]),
-		.clr(controller[1]),
-		.count(count)
+	ro_puf u_ro_puf (
+		.clk   (CLOCK_50),
+		.rst_n (KEY[0]),
+		.start (controller[0]),
+		.sel   (controller[6:1]),
+		.done  (done),
+		.count (count)
 	);
 
     soc u0 (
-        .clk_clk       (CLOCK_50),       //   clk.clk
-        .reset_reset_n (KEY[0]),  // reset.reset_n
-        .pio_ctrl_external_connection_export  (controller),  //  pio_ctrl_external_connection.export
-        .pio_count_external_connection_export (count)  // pio_count_external_connection.export
+        .clk_clk       (CLOCK_50),
+        .reset_reset_n (KEY[0]),
+        .pio_ctrl_external_connection_export  (controller),
+        .pio_count_external_connection_export ({done, count})
     );
 
 
