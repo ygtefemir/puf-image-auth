@@ -10,7 +10,7 @@ module ro_array #(
     input  wire [SW-1:0] sel,   // Nios'tan, yalnız IDLE'da değişir
     output wire          ro_out
 );
-    wire [N-1:0] ro_en;         // her RO'nun AND girişi
+    (* keep *)wire [N-1:0] ro_en;         // her RO'nun AND girişi
     wire [N-1:0] ro_o;          // her RO'nun çıkışı
 
     // Decoder: en=1 ise sadece sel'inci bit 1
