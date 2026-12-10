@@ -1,0 +1,16 @@
+[package]
+name = "kamera-imza"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+getrandom = "0.2"
+hex = "0.4"
+image = { version = "0.25", default-features = false, features = ["png"] }
+nokhwa = { version = "0.10", features = ["input-native"], optional = true }
+p256 = { version = "0.13", features = ["ecdsa"] }
+sha2 = "0.10"
+
+[features]
+# Kamera destegi istege bagli: cargo run --features kamera
+kamera = ["dep:nokhwa"]
