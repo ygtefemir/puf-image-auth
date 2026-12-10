@@ -2,8 +2,8 @@
 `default_nettype none
 // RO dizisi + ortak sayaç. top a bağlanacak
 module ro_puf #(
-    parameter N          = 64,
-    parameter SW         = 6,
+    parameter N          = 1024,
+    parameter SW         = 10,
     parameter W          = 16,
     parameter WIN_BITS   = 12,
     parameter SETTLE_CYC = 4
@@ -30,7 +30,7 @@ module ro_puf #(
         .in (ro_clk),
         .clr (clr),
         .en  (1'b1),
-        .count   (count)        // çıkış port adın farklıysa düzelt
+        .count   (count)
     );
 endmodule
 `default_nettype wire
