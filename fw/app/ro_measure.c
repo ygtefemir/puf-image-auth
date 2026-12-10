@@ -1,12 +1,12 @@
 // RO dizisi ölçümü: her RO'yu REPEAT kez ölçer, JTAG UART'a CSV basar.
-// pio_ctrl  (7 bit çıkış): bit0 = start, bit6..1 = sel
+// pio_ctrl  (7 bit çıkış): bit0 = start, bit6..1 = ro sel
 // pio_count (17 bit giriş): bit16 = done, bit15..0 = count
 #include <stdio.h>
 #include "system.h"
 #include "altera_avalon_pio_regs.h"
 
-#define N_RO     64
-#define REPEAT   3
+#define N_RO     1024
+#define REPEAT   6
 #define DONE_BIT (1u << 16)
 
 static unsigned measure(unsigned sel)
@@ -18,7 +18,7 @@ static unsigned measure(unsigned sel)
 
     do {
         v = IORD_ALTERA_AVALON_PIO_DATA(PIO_COUNT_BASE);
-    } while (!(v & DONE_BIT));                                   // ~82 us sürer
+    } while (!(v & DONE_BIT));                                   // ~82 mikrosn sürer
 
     IOWR_ALTERA_AVALON_PIO_DATA(PIO_CTRL_BASE, sel << 1);        // start=0
     while (IORD_ALTERA_AVALON_PIO_DATA(PIO_COUNT_BASE) & DONE_BIT)
