@@ -14,8 +14,15 @@ add_executable(app.elf)
 
 target_sources(app.elf
     PRIVATE
-        ro_measure.c
-	../lib/p256-m/p256-m.c
+        puf_demo.c
+        puf_hw.c
+        puf_mask.c
+        ecc_rep.c
+        fuzzy.c
+        sha256.c
+        puf_key.c
+        platform_random.c
+        ../lib/p256-m/p256-m.c
 )
 
 target_include_directories(app.elf
@@ -31,7 +38,7 @@ target_link_libraries(app.elf
         -Wl,--start-group "${BspLibraryName}" -lc -lstdc++ -lgcc -lm -Wl,--end-group
 )
 
-# Create objdump from ELF.
+
 set(objdump app.elf.objdump)
 add_custom_command(
     OUTPUT "${objdump}"
@@ -43,8 +50,7 @@ add_custom_command(
 )
 add_custom_target(create-objdump ALL DEPENDS "${objdump}")
 
-# Report space free for stack + heap. Note that the file below is never created
-# so the report is always output on build.
+
 set(stack_report_file app.elf.stack_report)
 add_custom_command(
     OUTPUT "${stack_report_file}"
@@ -55,8 +61,6 @@ add_custom_command(
 )
 add_custom_target(niosv-stack-report ALL DEPENDS "${stack_report_file}")
 
-# Generate HEX file(s) from app.elf using elf2hex tool.
-# Note : If ECC Full is enabled, width of 39 is set for NiosV TCM. Otherwise, 32.
 add_custom_command(
     OUTPUT "onchip_memory2_0.hex"
     DEPENDS app.elf
