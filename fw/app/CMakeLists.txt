@@ -22,6 +22,7 @@ target_sources(app.elf
         sha256.c
         puf_key.c
         platform_random.c
+        sign_proto.c
         ../lib/p256-m/p256-m.c
 )
 
