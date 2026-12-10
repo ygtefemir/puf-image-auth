@@ -2,12 +2,12 @@
 <sch:Settings xmlns:sch="http://www.altera.com/embeddedsw/bsp/schema">
         <BspType>hal2</BspType>
         <BspVersion>default</BspVersion>
-        <BspGeneratedTimeStamp>24-Nov-2026 20:00:45</BspGeneratedTimeStamp>
-        <BspGeneratedUnixTimeStamp>1795539645831</BspGeneratedUnixTimeStamp>
+        <BspGeneratedTimeStamp>09-Dec-2026 02:41:45</BspGeneratedTimeStamp>
+        <BspGeneratedUnixTimeStamp>1796773305323</BspGeneratedUnixTimeStamp>
         <BspGeneratedLocation>C:\Users\yigit\OneDrive\Belgeler\Projects\puf-image-auth\fw\bsp</BspGeneratedLocation>
         <BspSettingsFile>C:\Users\yigit\OneDrive\Belgeler\Projects\puf-image-auth\.\fw\bsp\settings.bsp</BspSettingsFile>
         <SopcDesignFile>..\..\hw\soc.sopcinfo</SopcDesignFile>
-        <SystemFileHash>94b6bc7efd796fe1cf81bddfb01f5024761341098b2bb4427d12a7e32c1878</SystemFileHash>
+        <SystemFileHash>a3f0bb4794609a9d1f8465ff18fee17158fed94c6bccc8a853339b8f1df52580</SystemFileHash>
         <JdiFile>default</JdiFile>
         <Cpu>intel_niosv_g_0</Cpu>
         <SchemaVersion>1.9</SchemaVersion>
