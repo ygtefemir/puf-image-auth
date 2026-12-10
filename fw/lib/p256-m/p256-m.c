@@ -49,14 +49,6 @@ static void zeroize(void *d, size_t n)
 #endif
 
 
-//TODO change rand algorithm dont uce crand
-int p256_generate_random(uint8_t * output, unsigned output_size) {
-    for(unsigned i = 0; i<output_size; i++) {
-        *output = (uint8_t)(rand());
-        output++;
-    }
-    return 0;
-}
 
 /**********************************************************************
  *
