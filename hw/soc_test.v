@@ -25,13 +25,13 @@ module soc_test(
 
 	wire [15:0] count;
 	wire        done;
-	wire [6:0]  controller;   // bit0 start, bit6..1 sel
+	wire [10:0]  controller;   // bit0 start, bit11..1 sel
 	
 	ro_puf u_ro_puf (
 		.clk   (CLOCK_50),
 		.rst_n (KEY[0]),
 		.start (controller[0]),
-		.sel   (controller[6:1]),
+		.sel   (controller[10:1]),
 		.done  (done),
 		.count (count)
 	);
