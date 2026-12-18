@@ -17,7 +17,7 @@ target_sources(app.elf
         puf_demo.c
         puf_hw.c
         puf_mask.c
-        ecc_rep.c
+        ecc_bch.c
         fuzzy.c
         sha256.c
         puf_key.c
