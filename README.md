@@ -160,8 +160,6 @@ Bu bir akademik prototip; aşağıdakiler bilinçli olarak açık bırakıldı.
 - [ ] Yardımcı verinin EEPROM/flash'ta saklanması
 - [ ] ECDH ile şifreli kanal (şu an gizlilik yok: kapsam kaynak, bütünlük ve tazelik)
 - [ ] Sağlam filigrana kırpma/döndürme için eşitleme adımı
-- [ ] Çoklu kamera, düğümler arası güven ve fiziksel müdahale tespiti (Bitirme çalışması)
-
 ## Kaynaklar
 
 - G. E. Suh, S. Devadas, *Physical Unclonable Functions for Device Authentication and Secret Key Generation*, DAC 2007
