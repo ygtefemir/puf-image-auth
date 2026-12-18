@@ -6,7 +6,7 @@
 #include "puf_key.h"
 
 #ifndef PROTO_DEBUG
-#define PROTO_DEBUG 1
+#define PROTO_DEBUG 0
 #endif
 
 int proto_satir_oku(char *buf, unsigned cap)
